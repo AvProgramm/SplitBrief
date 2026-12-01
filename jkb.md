@@ -1,41 +1,32 @@
 # SplitBrief team handoff
 
-We are building one incident file for two recipients. IT opens the system name and recovery task. Support opens the approved customer message. Both can read the incident reference and next update.
+**Pick one open role, add your GitHub handle to that row and follow its handover.** We have one editable incident and one encrypted file. IT can open the system name and recovery task. Support can open the approved customer message. Both get the incident reference and next update.
 
-**Team checkpoint — Tuesday, 1 December at 16:00 in Vietnam / 17:00 in Malaysia.** Put your GitHub handle in your row and link your work. A draft pull request, testnet receipt, accessible video or project-page link lets the rest of the team see progress before the merge. If blocked, add the blocker and what you need. Take any one unclaimed row.
+The team checkpoint is **Tuesday, 1 December 2026 at 16:00 Vietnam / 17:00 Malaysia (09:00 UTC)**. Link a PR, tested commit or public deliverable before then. A draft PR counts as visible progress. If blocked, write what you tried, who or what you need and your next step.
 
-| Role | Owner | What to deliver | Evidence |
+| Role | Owner | Status and next action | Evidence |
 | --- | --- | --- | --- |
-| Product logic and integration | Yash (@AvProgramm) | One editable incident, two field lists, one versioned file, independent recipient reads and automated checks. | [Core and initial tests](https://github.com/AvProgramm/SplitBrief/commit/cae199512b20edf47b6c569c69f36d4b9544fe9c) |
-| QoreChain registration | Unclaimed | Register distinct IT and Support recipients on Diana. Give the interface owner both public addresses and signed recipient cards. | Add your branch or PR and public explorer receipts here. |
-| Interface and demo experience | Unclaimed | Make compose, preview, download and open easy to demonstrate on a laptop and phone. Use the shared bundle functions. | Add your PR, screenshots or demo URL here. |
-| QA, video and submission | Unclaimed | Collect the four registrations, project-page link, public cover, video and verified kit evidence. Check all links signed out. | Add the project page, test results and video here. |
+| Product logic and integration | Yash (@AvProgramm) | Complete. The sender exports one file. Separate IT and Support sessions can read their own fields, and both cross-role attempts fail. | [Role and file validation](https://github.com/AvProgramm/SplitBrief/commit/db95420dcc4765eb72e1d47e6408a93eb0369e60) · [Browser handoff](https://github.com/AvProgramm/SplitBrief/commit/77aed9b941994bfde9db0df0d80241905b11f58b) · [Workshop reader key](https://github.com/AvProgramm/SplitBrief/commit/cec71326e94eec1e27c113f0d0c5f7cb9742320d) · [Pre-push check](.githooks/pre-push) |
+| [QoreChain testnet registration](handovers/testnet.md) | Unclaimed | Register the two Diana recipients and verify one shared file against the live registry. | Add your PR, both labelled addresses and public receipts here. |
+| [Interface and demo experience](handovers/interface.md) | Unclaimed | Rehearse the existing browser app on desktop and phone. Fix any issue that would interrupt the demo. | Add your tested commit or PR, device and screenshots here. |
+| [QA, video and submission](handovers/qa-submission.md) | Unclaimed | Create the fest project, collect the four registrations, test the release and record the demo. | Add your release commit, project page, cover and video here. |
 
-## Start working
+The testnet role is on the critical path for the live recording. The interface and QA roles can start immediately with **Local demo keys**. The automated suite exercises the real QoreSeal crypto and uses fixture replies for the public Diana registry. The chain owner supplies the real registration receipts.
 
-Clone the repo, install Node.js 20.19+ and run these from its root. Choose a branch name that describes your role.
+## Start a contribution
+
+From a checkout of `main` with Node.js 20.19+, run the following commands.
 
 ```sh
 git switch -c team/your-role
 npm ci
-npm test
-npm run demo
+npx playwright install chromium
+npm run hooks:install
+npm run check
 ```
 
-### QoreChain owner
+Use a branch name such as `team/diana`, `team/interface` or `team/submission`. Push your branch and link your PR in your own row. When working from a phone, open this file on GitHub, tap the pencil, enter your handle and use the option to propose a change on a new branch.
 
-1. Work through Part 1 of the official workshop using two new testnet accounts. Fund them with free test QOR. Register their ML-DSA-87 and ML-KEM-1024 keys, then check each signed recipient card.
-2. Supply the two public role-to-address assignments separately from the card files. Keep each decryption seed on its recipient’s device. Public addresses, signed public cards and explorer links are safe handoff material. [Workshop 3](https://docs.qorechain.io/build-before-qday/workshop-3/)
-3. Demonstrate both successful reads and one failed cross-role read on a bundle sealed against the live registry. Put the public transaction links and the tested commit in your PR.
+## Submission deadline
 
-### Interface owner
-
-1. The fixture is in `examples/incident.json`. Use `splitIncident` for preview and the shared seal/open functions in `src/bundle.mjs`. Show both exact previews before the lead downloads.
-2. Open the exact same download in two separate recipient sessions. A failed attempt must clear the previous plaintext. Show a useful message for a wrong key, changed file or invalid card.
-3. Test the narrow phone layout, keyboard controls and download/import journey. Link your PR and proof in the table.
-
-### QA and submission owner
-
-1. Have all four members finish GitHub, X and QoreX testnet registration, then accept invitations. Create the fest project in Encrypted Apps and link this public repo.
-2. From a clean checkout, confirm both intended reads, both wrong-key refusals, a tampered envelope refusal and live testnet card verification. Record a single working example in under three minutes.
-3. Upload a 16:9 cover of at least 1200 × 675 pixels and at most 5 MB. Add the video, real project addresses, credits and actual kits used. Open all public links signed out. The project locks on **2 December 2026 at 23:59 UTC**, or **3 December at 06:59 in Vietnam / 07:59 in Malaysia**. [Fest start guide](https://build.qorechain.io/start) · [Eligibility and prizes](https://build.qorechain.io/prizes)
+The project page locks on **2 December at 23:59 UTC**, or **3 December at 06:59 in Vietnam / 07:59 in Malaysia**. The QA handover contains the submission checklist and a 2 minute 15 second recording outline. [Fest start guide](https://build.qorechain.io/start) · [Official rules](https://build.qorechain.io/rules)
