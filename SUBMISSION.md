@@ -18,6 +18,11 @@ During an outage, IT needs recovery instructions and customer support needs appr
 
 SplitBrief uses React and TypeScript for the browser app and shares its incident and bundle logic with a Node.js CLI. The app filters the incident to each role’s fields before QoreSeal encrypts the two briefs separately using ML-KEM-1024 and X25519. Each brief is bound to its role and bundle ID. The browser performs encryption and decryption on the device. The Diana integration verifies signed recipient cards against the configured testnet addresses and public registry keys. The current public repo includes a working local demo and automated tests with simulated Diana registry responses.
 
+## Submission assets
+
+- [54-second demo video](https://raw.githubusercontent.com/AvProgramm/SplitBrief/main/submission/SplitBrief-demo.mp4). Shows a real browser run with local demo keys, one downloaded bundle, both successful reads and a cross-role refusal.
+- [Cover image](https://raw.githubusercontent.com/AvProgramm/SplitBrief/main/submission/SplitBrief-cover.png). 1280 × 720 PNG.
+
 ## Finish the entry
 
 - [ ] Create or update the SplitBrief project under **My space** using the text above. Team members need their own registration and must accept project invitations. Encrypted Apps also allows individual entries if you decide to enter solo.
