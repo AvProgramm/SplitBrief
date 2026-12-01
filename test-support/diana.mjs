@@ -4,16 +4,15 @@ import { addressFromPublicKey, classicalKeyFromPrivate, pqKeyFromSeed } from '@q
 
 // These throwaway accounts exist only in the test process. Registry responses
 // are fixtures. Key generation, card signing, verification and sealing are real.
-export function dianaFixture() {
-  function account() {
+export function dianaFixture({ itKeys } = {}) {
+  function account(keys = generateSealKeys()) {
     const classicalKey = classicalKeyFromPrivate(randomBytes(32))
     const address = addressFromPublicKey(classicalKey.publicKey, classicalKey.type).bech32
     const pqKey = pqKeyFromSeed(randomBytes(32))
-    const keys = generateSealKeys()
     const card = signRecipientCard({ chainId: 'qorechain-diana', address, classicalKey, pqKey, keys })
     return { address, keys, card, signingPublicKey: pqKey.publicKey }
   }
-  const it = account(), support = account()
+  const it = account(itKeys), support = account()
   const responses = new Map()
   for (const recipient of [it, support]) {
     responses.set(`kem/${recipient.address}`, { found: true, key: { algorithm_id: 2,

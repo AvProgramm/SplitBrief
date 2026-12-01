@@ -34,7 +34,14 @@ npm run splitbrief -- seal examples/incident.json wallets/it-card.json wallets/s
 npm run splitbrief -- open support .local/incident.bundle.json secrets/support.seed
 ```
 
-Create the local parent folders first. Each recipient needs a file with the 32-byte hex QoreSeal seed for their registered encryption key. Derive the seed locally with QoreSeal’s `sealSeedFromMnemonic` using the same testnet mnemonic and index that produced the recipient card. Each recipient keeps their own seed file. Use an authenticated team channel to establish who shared the bundle.
+Each recipient can export a 32-byte decryption seed from their own Workshop 3 test account. Run this locally in the SplitBrief checkout with that role’s signed public card. The command checks both encryption keys against the card and creates a new private file.
+
+```sh
+mkdir -p secrets .local
+node scripts/export-reader-key.mjs ~/.config/qday-w3/support.json wallets/support-card.json secrets/support.seed
+```
+
+Use the matching paths for IT. Keep the seed with its recipient. Send the shared bundle through an authenticated team channel so recipients know who sent it.
 
 Use fictional incident data. Keep wallet seeds, signing keys and recipient decryption keys outside the repository. Only public recipient cards, testnet addresses and transaction hashes belong in the project evidence.
 
