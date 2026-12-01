@@ -142,3 +142,25 @@ test('an unconfigured Diana directory cannot silently produce a local demo downl
   await expect(page.getByRole('alert')).toContainText('set both addresses')
   await expect(page.getByRole('button', { name: 'Download bundle' })).toHaveCount(0)
 })
+
+
+test('a phone-sized rehearsal opens both sample briefs locally and rejects both cross-role reads', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const registryRequests = []
+  page.on('request', request => {
+    if (new URL(request.url()).origin !== home) registryRequests.push(request.url())
+  })
+  await page.goto(home)
+  await page.getByRole('button', { name: 'Rehearse', exact: true }).click()
+  await expect(page.getByRole('status')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Run sample handoff' }).click()
+  await expect(page.getByRole('status')).toContainText('Both attempts to open the other brief were refused.')
+  const it = page.getByRole('region', { name: 'IT rehearsal brief' })
+  const support = page.getByRole('region', { name: 'Support rehearsal brief' })
+  await expect(it).toContainText('lab-sso-03')
+  await expect(it).not.toContainText('Approved customer message')
+  await expect(support).toContainText('Approved customer message')
+  await expect(support).not.toContainText('lab-sso-03')
+  expect(registryRequests).toEqual([])
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy()
+})
