@@ -2,7 +2,16 @@
 
 During an incident, IT needs a system name and a recovery task. Customer support needs wording it can share with customers. SplitBrief is a prototype for sending both teams one file, with each brief encrypted for its intended recipient.
 
-**Project status** — The Node.js prototype performs real local QoreSeal encryption and decryption. The registry-backed command is implemented. Live recipient registration and the browser interface are pending.
+The browser client and Node.js CLI share the same incident fields and file format. Both use QoreSeal hybrid encryption locally. The team’s two Diana registrations and live transaction receipts are pending. [Team assignments and evidence](jkb.md)
+
+## Run the browser handoff
+
+Use Node.js 20.19+ on your computer. From this directory run `npm ci` and `npm run dev`, then open the local URL printed by Vite. Use localhost or HTTPS for browser cryptography.
+
+1. Open separate browser profiles for IT and Support. In each, choose **Demo keys**, select that recipient’s role, generate keys and download the two files. Give the sender only the public card. Keep the private seed with its recipient.
+2. In the sender’s **Compose** view, edit the fictional incident and review both previews. Choose **Local demo keys**, attach both public cards, seal and download one bundle.
+3. Give the same bundle to both recipients. In **Open a brief**, select the bundle, the recipient’s own seed and the intended brief. Try again with the other role to see the SDK refuse the request.
+4. For a testnet run, populate the public address directory described below, rebuild the client and choose **Diana testnet registry** with the two signed cards from Workshop 3. The demo-key mode works independently of the testnet.
 
 ## Run the local demo
 

@@ -14,3 +14,6 @@ secrets/
 *.key
 *.p12
 *.keystore
+*.seed
+test-results/
+playwright-report/

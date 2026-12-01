@@ -8,6 +8,7 @@ export const roleFields = Object.freeze({
 })
 
 function project(record, fields) {
+  /** @type {Record<string, string>} */
   const result = {}
   for (const name of fields) {
     const value = record?.[name]

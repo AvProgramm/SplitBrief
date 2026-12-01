@@ -7,14 +7,25 @@
     "node": ">=20.19.0"
   },
   "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:browser": "playwright test",
     "demo": "node scripts/demo.mjs",
     "splitbrief": "node scripts/splitbrief.mjs",
     "test": "node --test"
   },
   "dependencies": {
-    "@qorechain/qoreseal": "0.1.0"
+    "@qorechain/qoreseal": "0.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@qorechain/qoresign": "0.1.0"
+    "@playwright/test": "1.65.1",
+    "@qorechain/qoresign": "0.1.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
   }
 }

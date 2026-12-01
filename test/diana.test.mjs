@@ -1,38 +1,17 @@
 import assert from 'node:assert/strict'
-import { randomBytes } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { generateSealKeys, signRecipientCard } from '@qorechain/qoreseal'
-import { addressFromPublicKey, classicalKeyFromPrivate, pqKeyFromSeed } from '@qorechain/qoresign'
-import { bindRecipientCards, chainId, openBrief, sealForDiana, splitIncident } from '../src/bundle.mjs'
+import { bindRecipientCards, openBrief, sealForDiana, splitIncident } from '../src/bundle.mjs'
+import { dianaFixture } from '../test-support/diana.mjs'
 
 const incident = JSON.parse(await readFile(new URL('../examples/incident.json', import.meta.url)))
 
-function account() {
-  const classicalKey = classicalKeyFromPrivate(randomBytes(32))
-  const address = addressFromPublicKey(classicalKey.publicKey, classicalKey.type).bech32
-  const pqKey = pqKeyFromSeed(randomBytes(32))
-  const keys = generateSealKeys()
-  const card = signRecipientCard({ chainId, address, classicalKey, pqKey, keys })
-  return { address, keys, card, signingPublicKey: pqKey.publicKey }
-}
-
-const it = account(), support = account()
-const directory = { it: it.address, support: support.address }
-const cards = { it: it.card, support: support.card }
+const { it, support, directory, cards, responses } = dianaFixture()
 const pinned = bindRecipientCards(directory, cards)
 
 // Only the two public registry responses are fixtures. The SDK verifies the
 // real signatures and performs the same hybrid seal/open as the live path.
 function registry(t, missing = '') {
-  const responses = new Map()
-  for (const recipient of [it, support]) {
-    const suffix = recipient.address
-    responses.set(`kem/${suffix}`, { found: true, key: { algorithm_id: 2,
-      public_key: Buffer.from(recipient.keys.mlkemPublicKey).toString('base64') } })
-    responses.set(`account/${suffix}`, { found: true, account: { algorithm_id: 1,
-      possession_proven: true, public_key: Buffer.from(recipient.signingPublicKey).toString('base64') } })
-  }
   const requests = []
   t.mock.method(globalThis, 'fetch', async (url, init) => {
     assert.equal(init?.method ?? 'GET', 'GET')
