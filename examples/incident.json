@@ -1,0 +1,7 @@
+{
+  "reference": "DEMO-42",
+  "nextUpdate": "16:00 MYT",
+  "system": "lab-sso-03",
+  "recovery": "Invalidate the affected test sessions.",
+  "customerMessage": "Some customers will be asked to sign in again. Our next update is at 16:00 MYT."
+}
