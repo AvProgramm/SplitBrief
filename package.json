@@ -10,6 +10,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "hooks:install": "git config --local core.hooksPath .githooks",
+    "check": "npm test && npm run test:browser",
     "test:browser": "playwright test",
     "demo": "node scripts/demo.mjs",
     "splitbrief": "node scripts/splitbrief.mjs",

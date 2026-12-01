@@ -25,11 +25,23 @@ npm test
 
 The demo generates two temporary encryption keys and builds one bundle from a fictional incident. Support opens the customer message and receives `NOT_A_RECIPIENT` for IT’s brief. IT opens its recovery instructions from the same bundle.
 
+## Run the checks and enable the Git hook
+
+```sh
+npm ci
+npx playwright install chromium
+npm run hooks:install
+npm run check
+```
+
+`npm run check` runs the Node tests, TypeScript and production build, then opens the built app in Chromium. The browser tests exercise the single download in separate sender, IT and Support sessions, including a mobile viewport. They also check signed Diana cards with fixture registry replies. The pre-push hook runs this same command when enabled in a checkout. Developers using a system Chromium can set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its executable.
+
 ## Try the Diana testnet flow
 
 Follow Workshop 3 Part 1 to register two fresh testnet accounts and generate their signed recipient cards. Confirm each public role address independently and enter the two addresses in `config/diana-recipients.json`. You can supply another trusted directory as the last argument to `seal`. The CLI checks each card against the assigned role and the keys on Diana, then creates the bundle locally.
 
 ```sh
+mkdir -p .local
 npm run splitbrief -- seal examples/incident.json wallets/it-card.json wallets/support-card.json .local/incident.bundle.json
 npm run splitbrief -- open support .local/incident.bundle.json secrets/support.seed
 ```
@@ -50,6 +62,7 @@ Use fictional incident data. Keep wallet seeds, signing keys and recipient decry
 - [Fest start guide and testnet faucet](https://build.qorechain.io/start)
 - [Workshop 3 — encryption to a QoreChain address](https://docs.qorechain.io/build-before-qday/workshop-3/)
 - [QoreSeal documentation](https://docs.qorechain.io/developer-tools/qoreseal/)
+- The browser client uses React, TypeScript and Vite. Node’s test runner and Playwright exercise the handoff. QoreSign and @scure/bip39 provide test key material. [Dependencies and versions](package.json)
 - [LeakLens](https://github.com/AvProgramm/LeakLens), the team’s earlier work on breach triage, inspired the incident-response use case.
 
 ## Licence
