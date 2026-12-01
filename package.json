@@ -13,5 +13,8 @@
   },
   "dependencies": {
     "@qorechain/qoreseal": "0.1.0"
+  },
+  "devDependencies": {
+    "@qorechain/qoresign": "0.1.0"
   }
 }

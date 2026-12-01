@@ -27,7 +27,7 @@ test('each recipient opens only the brief assigned to them', () => {
 test('QoreSeal rejects ciphertext changes and envelopes moved between bundles', async () => {
   const changed = envelopeFromText(bundle.envelopes.it)
   changed[changed.length - 1] ^= 1
-  assert.throws(() => openBrief({ ...bundle, envelopes: { it: envelopeToText(changed) } }, 'it', it),
+  assert.throws(() => openBrief({ ...bundle, envelopes: { ...bundle.envelopes, it: envelopeToText(changed) } }, 'it', it),
     { code: 'DECRYPTION_FAILED' })
   const other = await sealForLocalDemo(incident, recipients)
   assert.throws(() => openBrief({ ...other, envelopes: bundle.envelopes }, 'it', it),

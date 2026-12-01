@@ -18,7 +18,7 @@ The demo generates two temporary encryption keys and builds one bundle from a fi
 
 ## Try the Diana testnet flow
 
-Follow Workshop 3 Part 1 to register two fresh testnet accounts and generate their signed recipient cards. The seal command reads each card’s address, checks its signing and encryption keys against Diana and creates the bundle locally. Confirm the addresses with the recipients before using their cards.
+Follow Workshop 3 Part 1 to register two fresh testnet accounts and generate their signed recipient cards. Confirm each public role address independently and enter the two addresses in `config/diana-recipients.json`. You can supply another trusted directory as the last argument to `seal`. The CLI checks each card against the assigned role and the keys on Diana, then creates the bundle locally.
 
 ```sh
 npm run splitbrief -- seal examples/incident.json wallets/it-card.json wallets/support-card.json .local/incident.bundle.json
