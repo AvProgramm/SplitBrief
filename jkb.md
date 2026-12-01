@@ -13,9 +13,11 @@ The team checkpoint is **Tuesday, 1 December 2026 at 16:00 Vietnam / 17:00 Malay
 
 The testnet role is on the critical path for the live recording. The interface and QA roles can start immediately with **Local demo keys**. The automated suite exercises the real QoreSeal crypto and uses fixture replies for the public Diana registry. The chain owner supplies the real registration receipts.
 
+On 1 December, a fresh clone passed 15 Node tests and three Chromium scenarios. A Git push to a disposable local remote succeeded, and a second push containing a deliberately failing test was blocked. GitHub Actions independently passed the install, build and test run. [Verified run for this handoff](https://github.com/AvProgramm/SplitBrief/actions/runs/46572917115)
+
 ## Start a contribution
 
-From a checkout of `main` with Node.js 20.19+, run the following commands.
+From a checkout of `main` with Node.js 24, run the following commands.
 
 ```sh
 git switch -c team/your-role

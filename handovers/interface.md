@@ -4,7 +4,7 @@ Claim the interface row in the [team tracker](../jkb.md) and open the existing a
 
 ## Run the existing app
 
-Use Node.js 20.19+ and run `npm ci` followed by `npm run dev` from the repository root. Open the printed localhost URL. Browser cryptography requires localhost or HTTPS. To check a phone-sized screen immediately, use the responsive tools in your desktop browser. An actual phone can use an HTTPS build.
+Use Node.js 24 to match the tested build and run `npm ci` followed by `npm run dev` from the repository root. Open the printed localhost URL. Browser cryptography requires localhost or HTTPS. To check a phone-sized screen immediately, use the responsive tools in your desktop browser. An actual phone can use an HTTPS build.
 
 | Change | Start here |
 | --- | --- |
