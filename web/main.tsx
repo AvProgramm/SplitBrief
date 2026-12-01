@@ -16,7 +16,8 @@ const labels = {
   recovery: 'Recovery task', customerMessage: 'Approved customer message',
 }
 type Field = keyof typeof labels
-type Tab = 'Compose' | 'Open a brief' | 'Demo keys'
+const tabs = ['Compose', 'Open a brief', 'Demo keys', 'Rehearse'] as const
+type Tab = typeof tabs[number]
 
 function FileField({ label, onFile, seed = false }: {
   label: string; onFile: (file: File | null) => void; seed?: boolean
@@ -182,15 +183,73 @@ function DemoKeys() {
   </>
 }
 
+
+function Rehearsal() {
+  const [result, setResult] = useState<Record<Role, Record<string, string>> | null>(null)
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const revision = useRevision()
+
+  async function run() {
+    const attempt = ++revision.current
+    setBusy(true)
+    setResult(null)
+    setError('')
+    try {
+      const it = createDemoIdentity('it')
+      const support = createDemoIdentity('support')
+      const sealed = await sealForLocalDemo(example, {
+        it: readDemoCard(it.publicCard, 'it'), support: readDemoCard(support.publicCard, 'support'),
+      })
+      const bundle = parseBundle(serializeBundle(sealed))
+      const itKey = readDecryptionSeed(it.seed)
+      const supportKey = readDecryptionSeed(support.seed)
+      const briefs = { it: openBrief(bundle, 'it', itKey), support: openBrief(bundle, 'support', supportKey) }
+      function confirmWrongKey(role: Role, key: typeof itKey) {
+        try {
+          openBrief(bundle, role, key)
+        } catch (failure) {
+          if (failure instanceof Error && 'code' in failure && failure.code === 'NOT_A_RECIPIENT') return
+          throw failure
+        }
+        throw new Error('A key unexpectedly opened the other brief.')
+      }
+      confirmWrongKey('it', supportKey)
+      confirmWrongKey('support', itKey)
+      if (attempt === revision.current) setResult(briefs)
+    } catch (failure) {
+      if (attempt === revision.current) setError(errorText(failure))
+    } finally {
+      if (attempt === revision.current) setBusy(false)
+    }
+  }
+
+  return <>
+    <header className="page-head"><h1>Rehearse the handoff</h1>
+      <p>Seal a fictional incident and try both recipients’ temporary keys in this browser.</p></header>
+    <div className="workspace"><section className="panel">
+      <h2>Local rehearsal</h2>
+      <p>The rehearsal creates one encrypted file in memory and tries each key against both briefs.</p>
+      <button className="primary" disabled={busy} onClick={run}>{busy ? 'Running…' : 'Run sample handoff'}</button>
+      {result && <p role="status">Each key opened its own brief. Both attempts to open the other brief were refused.</p>}
+      {error && <p role="alert">{error}</p>}
+    </section><aside className="preview">
+      <h2>Decrypted briefs</h2>
+      {result && <><Brief title="IT rehearsal brief" values={result.it} />
+        <Brief title="Support rehearsal brief" values={result.support} /></>}
+    </aside></div>
+  </>
+}
+
 function App() {
   const [tab, setTab] = useState<Tab>('Compose')
   const [draft, setDraft] = useState({ ...example })
   return <><header className="bar"><div className="bar-inner">
     <a className="brand" href="./" aria-label="SplitBrief home"><span className="mark" aria-hidden="true" />SplitBrief</a>
-    <nav aria-label="Workspace navigation">{(['Compose', 'Open a brief', 'Demo keys'] as Tab[]).map(name =>
+    <nav aria-label="Workspace navigation">{tabs.map(name =>
       <button key={name} aria-current={tab === name ? 'page' : undefined} onClick={() => setTab(name)}>{name}</button>)}</nav>
   </div></header><main>{tab === 'Compose' ? <Composer showKeys={() => setTab('Demo keys')} draft={draft} setDraft={setDraft} /> :
-    tab === 'Open a brief' ? <Reader /> : <DemoKeys />}</main></>
+    tab === 'Open a brief' ? <Reader /> : tab === 'Demo keys' ? <DemoKeys /> : <Rehearsal />}</main></>
 }
 
 createRoot(document.getElementById('root')!).render(<App />)
